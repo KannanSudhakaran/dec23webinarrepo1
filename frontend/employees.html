@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Directory</title>
+  <style>
+    :root {
+      --navy: #14284b;
+      --accent: #2f6fed;
+      --background: #f4f6fa;
+      --border: #e2e7f0;
+      --muted: #5f6b80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--background);
+      color: #1d2638;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 28px 24px;
+      border-bottom: 4px solid var(--accent);
+    }
+    header h1, header p, main { max-width: 1100px; margin: 0 auto; }
+    header p { opacity: 0.75; margin-top: 4px; }
+    main { padding: 24px; }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card, .table-wrapper {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(20, 40, 75, 0.06);
+    }
+    .card { padding: 16px 20px; }
+    .card span { color: var(--muted); font-size: 0.85rem; }
+    .card strong { display: block; font-size: 1.6rem; color: var(--navy); }
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: #eaeff8;
+      color: var(--navy);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tbody tr:hover { background: #f0f5ff; }
+    tbody tr:last-child td { border-bottom: none; }
+    .number { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Employee Directory</h1>
+    <p>Records as of 23 December 2026</p>
+  </header>
+
+  <main>
+    <section class="summary">
+      <div class="card"><span>Total employees</span><strong>17</strong></div>
+      <div class="card"><span>Total salary</span><strong>48,725</strong></div>
+      <div class="card"><span>Departments</span><strong>3</strong></div>
+    </section>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Emp No</th>
+            <th>Name</th>
+            <th>Job</th>
+            <th>Manager</th>
+            <th>Hire Date</th>
+            <th class="number">Salary</th>
+            <th class="number">Commission</th>
+            <th>Dept</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>7369</td><td>SMITH</td><td>CLERK</td><td>FORD</td><td>17 Dec 1980</td><td class="number">800</td><td class="number">—</td><td>20</td></tr>
+          <tr><td>7499</td><td>ALLEN</td><td>SALESMAN</td><td>BLAKE</td><td>20 Feb 1981</td><td class="number">1,600</td><td class="number">300</td><td>30</td></tr>
+          <tr><td>7521</td><td>WARD</td><td>SALESMAN</td><td>BLAKE</td><td>22 Feb 1981</td><td class="number">1,250</td><td class="number">500</td><td>30</td></tr>
+          <tr><td>7566</td><td>JONES</td><td>MANAGER</td><td>KING</td><td>02 Apr 1981</td><td class="number">2,975</td><td class="number">—</td><td>20</td></tr>
+          <tr><td>7654</td><td>MARTIN</td><td>SALESMAN</td><td>BLAKE</td><td>28 Sep 1981</td><td class="number">1,250</td><td class="number">1,400</td><td>30</td></tr>
+          <tr><td>7698</td><td>BLAKE</td><td>MANAGER</td><td>KING</td><td>01 May 1981</td><td class="number">2,850</td><td class="number">—</td><td>30</td></tr>
+          <tr><td>7782</td><td>CLARK</td><td>MANAGER</td><td>KING</td><td>09 Jun 1981</td><td class="number">2,450</td><td class="number">—</td><td>10</td></tr>
+          <tr><td>7788</td><td>SCOTT</td><td>ANALYST</td><td>JONES</td><td>09 Dec 1982</td><td class="number">3,000</td><td class="number">—</td><td>20</td></tr>
+          <tr><td>7839</td><td>KING</td><td>PRESIDENT</td><td>—</td><td>17 Nov 1981</td><td class="number">5,000</td><td class="number">—</td><td>10</td></tr>
+          <tr><td>7844</td><td>TURNER</td><td>SALESMAN</td><td>BLAKE</td><td>08 Sep 1981</td><td class="number">1,500</td><td class="number">0</td><td>30</td></tr>
+          <tr><td>7876</td><td>ADAMS</td><td>CLERK</td><td>SCOTT</td><td>12 Jan 1983</td><td class="number">1,100</td><td class="number">—</td><td>20</td></tr>
+          <tr><td>7900</td><td>JAMES</td><td>CLERK</td><td>BLAKE</td><td>03 Dec 1981</td><td class="number">950</td><td class="number">—</td><td>30</td></tr>
+          <tr><td>7902</td><td>FORD</td><td>ANALYST</td><td>JONES</td><td>03 Dec 1981</td><td class="number">3,000</td><td class="number">—</td><td>20</td></tr>
+          <tr><td>7934</td><td>MILLER</td><td>CLERK</td><td>CLARK</td><td>23 Jan 1982</td><td class="number">1,300</td><td class="number">—</td><td>10</td></tr>
+          <tr><td>7935</td><td>Norizuan</td><td>SENIOR DEVELOPER</td><td>KING</td><td>16 Dec 2026</td><td class="number">8,500</td><td class="number">—</td><td>10</td></tr>
+          <tr><td>7936</td><td>Yi Hao</td><td>DEVELOPER</td><td>Norizuan</td><td>16 Dec 2026</td><td class="number">6,200</td><td class="number">—</td><td>10</td></tr>
+          <tr><td>7937</td><td>Abdi</td><td>DEVELOPER</td><td>KING</td><td>23 Dec 2026</td><td class="number">5,000</td><td class="number">—</td><td>10</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
